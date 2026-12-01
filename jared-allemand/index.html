@@ -264,8 +264,9 @@ footer{opacity:1;color:#dbe8f6;font-size:.9rem}
 
 <script>
 /* ============================================================
-   DONNÉES — pour ajouter le Wortschatz 6 : copier un bloc dans
-   DECKS, changer id/titre/sous, et lister les cartes.
+   DONNÉES — pour ajouter un Wortschatz : copier un bloc à la fin de
+   DECKS (la dernière liste est choisie à l'ouverture), changer
+   id/titre/sous, et lister les cartes.
    Carte = { de, fr, say? }
      de  : texte allemand affiché
      fr  : texte français affiché
@@ -313,8 +314,29 @@ const DECKS = [
       { de: "Ski / Snowboard / Schlitten fahren", fr: "faire du ski / du snowboard / de la luge",
         say: "Ski fahren. Snowboard fahren. Schlitten fahren." }
     ]
+  },
+  {
+    id: "ws6",
+    titre: "Wortschatz 6 — Mein Geburtstag ist am …",
+    sous: "Junior 7",
+    cartes: [
+      { de: "Wann hast du Geburtstag?", fr: "Quand as-tu ton anniversaire ?" },
+      { de: "im Juni", fr: "en juin" },
+      { de: "Ich habe im Juni Geburtstag.", fr: "J'ai mon anniversaire en juin." },
+      { de: "Wann genau?", fr: "Quand exactement ?" },
+      { de: "am ersten", fr: "le premier (1.)" },
+      { de: "am zweiten", fr: "le deux (2.)" },
+      { de: "am dritten", fr: "le trois (3.)" },
+      { de: "am siebten", fr: "le sept (7.)" },
+      { de: "am neunzehnten", fr: "le dix-neuf (19.)" },
+      { de: "am zwanzigsten", fr: "le vingt (20.)" },
+      { de: "am einundzwanzigsten", fr: "le vingt et un (21.)" },
+      { de: "am einunddreißigsten", fr: "le trente et un (31.)" },
+      { de: "Ich habe am fünften Januar Geburtstag.", fr: "J'ai mon anniversaire le cinq janvier." },
+      { de: "Die Party ist am …", fr: "La fête est le …" }
+    ]
   }
-  /* , { id: "ws6", titre: "Wortschatz 6 — …", sous: "Junior 7", cartes: [ … ] } */
+  /* , { id: "ws7", titre: "Wortschatz 7 — …", sous: "Junior 7", cartes: [ … ] } */
 ];
 
 /* Illustrations (emoji : gratuits, hors ligne). Une carte peut aussi avoir un champ `img`. */
@@ -325,7 +347,11 @@ const IMG = {
   "Im Januar fahre ich Schlitten.": "🛷❄️", "im Frühling": "🌸", "im Sommer": "🏖️", "im Herbst": "🍂", "im Winter": "☃️",
   "das Wetter": "🌦️", "scheinen": "🌟", "Die Sonne scheint.": "☀️😎", "schneien": "🌨️", "Es schneit.": "❄️❄️",
   "regnen": "🌧️", "Es regnet.": "☔💧", "die Sommerferien": "🏝️", "Weihnachten": "🎅", "Ostern": "🐰🥚",
-  "eine Freundin / einen Freund besuchen": "👭🏠", "Du besuchst einen Freund.": "🧒🤝", "Ski / Snowboard / Schlitten fahren": "⛷️🏂🛷"
+  "eine Freundin / einen Freund besuchen": "👭🏠", "Du besuchst einen Freund.": "🧒🤝", "Ski / Snowboard / Schlitten fahren": "⛷️🏂🛷",
+  "Wann hast du Geburtstag?": "🎂❓", "im Juni": "🏖️", "Ich habe im Juni Geburtstag.": "🎂🏖️", "Wann genau?": "📅🔍",
+  "am ersten": "📅", "am zweiten": "📅", "am dritten": "📅", "am siebten": "📅", "am neunzehnten": "📅",
+  "am zwanzigsten": "📅", "am einundzwanzigsten": "📅", "am einunddreißigsten": "📅",
+  "Ich habe am fünften Januar Geburtstag.": "🎂⛄", "Die Party ist am …": "🎉🎈"
 };
 const imageDe = c => c.img || IMG[c.de] || "";
 
@@ -429,7 +455,7 @@ function noterLeit(deckId, de, sut){
 const $ = id => document.getElementById(id);
 let mode = "jour";          // "jour" = révision du jour (≤10 cartes dues), "tout" = toute la liste
 let sens = "fd";            // "fd" = FR→DE, "df" = DE→FR
-let deckSel = DECKS[0].id;
+let deckSel = DECKS[DECKS.length - 1].id;   // la liste la plus récente
 let file = [];              // file d'attente (cartes restantes)
 let total = 0, premierCoup = 0, retournee = false;
 let rates = new Set();      // cartes ratées au moins une fois
